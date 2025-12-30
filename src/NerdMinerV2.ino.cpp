@@ -74,9 +74,16 @@ void setup()
   Serial.setTimeout(0);
   delay(SECOND_MS/10);
 
-  esp_task_wdt_init(WDT_MINER_TIMEOUT, true);
+  esp_task_wdt_config_t wdt_config = {
+    .timeout_ms = WDT_MINER_TIMEOUT,
+    .idle_core_mask = (1 << configNUM_CORES) - 1,
+    .trigger_panic = true
+  };
+
+  // TODO: resolve problem with initialization with WDT active
+  //esp_task_wdt_init(&wdt_config);
   // Idle task that would reset WDT never runs, because core 0 gets fully utilized
-  disableCore0WDT();
+  //disableCore0WDT();
   //disableCore1WDT();
 
 #ifdef HW_SHA256_TEST

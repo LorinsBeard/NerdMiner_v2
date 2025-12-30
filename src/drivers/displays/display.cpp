@@ -64,6 +64,10 @@ DisplayDriver *currentDisplayDriver = &t_hmiDisplayDriver;
 DisplayDriver *currentDisplayDriver = &sp_kcDisplayDriver;
 #endif
 
+#ifdef ESP32_8048S043
+DisplayDriver *currentDisplayDriver = &esp32_8048s043DisplayDriver;
+#endif
+
 
 // Initialize the display
 void initDisplay()

@@ -53,6 +53,8 @@
 #include "lilygoT_HMI.h"
 #elif defined(SPOTPEAR)
 #include "spotpearKeychain.h"
+#elif defined(ESP32_8048S043)
+#include "esp328048s043.h"
 
 #else
 #error "No device defined"

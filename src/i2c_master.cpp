@@ -2,7 +2,7 @@
 #include <Arduino.h>
 #include <driver/i2c.h>
 
-#define I2C_MASTER_NUM_PORT 0
+#define I2C_MASTER_NUM_PORT (i2c_port_t)(0)
 #define PIN_I2C_SDA 21
 #define PIN_I2C_SCL 22
 #define I2C_MASTER_TX_BUF_LEN 1024
